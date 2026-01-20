@@ -1,0 +1,26 @@
+{
+  "users": {
+    "Field": "idUser",
+    "Type": "int(11)",
+    "Null": "NO",
+    "Key": "PRI",
+    "Default": null,
+    "Extra": "auto_increment"
+  },
+  "lugares_favoritos": {
+    "Field": "id_lugar",
+    "Type": "int(11)",
+    "Null": "NO",
+    "Key": "PRI",
+    "Default": null,
+    "Extra": "auto_increment"
+  },
+  "contactos_emergencia": {
+    "Field": "idContactoEmergencia",
+    "Type": "int(11)",
+    "Null": "NO",
+    "Key": "PRI",
+    "Default": null,
+    "Extra": "auto_increment"
+  }
+}

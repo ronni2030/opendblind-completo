@@ -1,0 +1,42 @@
+{
+  "name": "openblind-admin-frontend",
+  "version": "1.0.0",
+  "description": "Panel de Administración de OpenBlind - Feature-Sliced Design",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "keywords": [
+    "openblind",
+    "admin",
+    "dashboard",
+    "react",
+    "vite"
+  ],
+  "author": "MOPOSITA PILATAXI JOSSELYN PAMELA (N°5)",
+  "license": "MIT",
+  "dependencies": {
+    "framer-motion": "^12.0.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "vite": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

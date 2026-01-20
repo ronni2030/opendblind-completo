@@ -1,0 +1,12 @@
+[data-theme='light'] .card-title {
+  color: #2a2a2a;
+}
+
+[data-theme='light'] .card-desc {
+  color: #6b7280;
+}
+
+[data-theme='light'] .btn-primary {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: white;
+}

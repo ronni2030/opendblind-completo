@@ -1,0 +1,15 @@
+{
+  "detallerols": [
+    "idDetalleRol",
+    "createDetalleRol",
+    "updateDetalleRol"
+  ],
+  "roles": [
+    "idRol",
+    "nameRol",
+    "descriptionRol",
+    "stateRol",
+    "createRol",
+    "updateRol"
+  ]
+}

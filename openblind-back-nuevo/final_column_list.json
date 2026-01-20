@@ -1,0 +1,32 @@
+{
+  "users": [
+    "idUser",
+    "nameUsers",
+    "phoneUser",
+    "emailUser",
+    "passwordUser",
+    "userName",
+    "stateUser",
+    "createUser",
+    "updateUser"
+  ],
+  "lugares_favoritos": [
+    "id_lugar",
+    "idCliente",
+    "nombre",
+    "direccion",
+    "icono",
+    "stateLugarFavorito"
+  ],
+  "contactos_emergencia": [
+    "idContactoEmergencia",
+    "idCliente",
+    "nombreContacto",
+    "telefono",
+    "relacion",
+    "prioridad",
+    "stateContactoEmergencia",
+    "createContactoEmergencia",
+    "updateContactoEmergencia"
+  ]
+}

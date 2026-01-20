@@ -1,0 +1,12 @@
+[data-theme='dark'] .card-title {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .card-desc {
+  color: #d1c4e9;
+}
+
+[data-theme='dark'] .btn-primary {
+  background: linear-gradient(135deg, #9b5cff, #7c3aed);
+  color: white;
+}

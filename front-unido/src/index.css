@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+/* =========================================
+   1. VARIABLES GLOBALES Y SISTEMA DE DISEÑO
+   ========================================= */
+@layer base {
+  :root {
+    /* 🎨 Marca Principal */
+    --primary: #7c3aed;      /* Violeta Vibrante */
+    --primary-light: #8b5cf6;
+    --secondary: #2563eb;    /* Azul Real */
+    
+    /* 📐 Geometría UI */
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    
+    /* ⚡ Movimiento */
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  /* ☀️ TEMA CLARO (DISEÑO "CLEAN/PREMIUM") */
+
+  [data-theme='light'] {
+
+   /* Fondo: No blanco puro, sino un gris azulado muy sutil para contraste */
+   --bg-main: #f2f6ff; 
+   --bg-gradient: linear-gradient(180deg, #af89f5 0%, #adadad 100%);
+   /* Tarjetas: Blanco PURO que resalta sobre el fondo gris */
+   --bg-card: #b95ff5;
+   --bg-card-hover: #593c74;
+   /* Bordes: Muy sutiles, casi invisibles */
+   --border-color: rgba(0, 0, 0, 0.04);
+   /* Textos: Alto contraste para legibilidad */
+   --text-main: #111827;    /* Negro suave */
+   --text-muted: #444649;   /* Gris medio */
+   --text-accent: #7c3aed;  /* Color de acento */
+   /* ✨ LA MAGIA: Sombra Premium (Elevation) */
+   /* Capa 1: Sombra pequeña para definición */
+   /* Capa 2: Sombra grande difusa para efecto flotante */
+   --card-shadow: 
+      0 2px 4px rgba(0,0,0,0.02), 
+      0 8px 16px rgba(0,0,0,0.04),
+      0 0 0 1px rgba(0,0,0,0.02); /* Borde fake sutil */
+   --card-shadow-hover:
+      0 4px 6px rgba(0,0,0,0.02),
+      0 20px 40px rgba(0,0,0,0.08),
+      0 0 0 1px rgba(0,0,0,0.02);
+   --glass-opacity: 0.9;
+   /* 🟣 ESTRELLAS MORADAS (Sutiles para que no ensucien el diseño limpio) */
+    --star-color: rgba(26, 10, 54, 0.35); /* Un poco más visibles */
+  }
+
+  /* 🌙 TEMA OSCURO */
+  [data-theme='dark'] {
+    --bg-main: #0f0720;
+    --bg-gradient: radial-gradient(circle at 50% 0%, #2e1065 0%, #0f0720 70%);
+    --bg-card: rgba(30, 20, 50, 0.65);
+    --bg-card-hover: rgba(45, 30, 70, 0.75);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --text-muted: #c4b5fd;
+    --text-accent: #a78bfa;
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    --card-shadow-hover: 0 15px 40px -5px rgba(0, 0, 0, 0.6);
+    --glass-opacity: 0.1;
+
+    /* ⚪ ESTRELLAS BLANCAS */
+    --star-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Configuración Base */
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-main);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    background-size: cover;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.5s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  #root {
+    position: relative;
+    z-index: 10; 
+  }
+}
+
+/* =========================================
+   🌠 LLUVIA DE ESTRELLAS (Dinámica)
+   ========================================= */
+/* Ahora aplica a BODY en general, el color lo decide la variable --star-color */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 1; /* Detrás del contenido */
+  
+  /* Aquí usamos la variable mágica var(--star-color) */
+  background-image:
+      /* Grupo 1: Estrellas Grandes (2px) */
+      radial-gradient(2px 2px at 40px 60px, var(--star-color), transparent),
+      radial-gradient(2px 2px at 100px 50px, var(--star-color), transparent),
+      radial-gradient(2px 2px at 300px 250px, var(--star-color), transparent),
+      radial-gradient(2px 2px at 500px 100px, var(--star-color), transparent),
+      radial-gradient(2px 2px at 50px 400px, var(--star-color), transparent),
+      radial-gradient(2px 2px at 250px 500px, var(--star-color), transparent),
+      radial-gradient(2px 2px at 450px 350px, var(--star-color), transparent),
+      
+      /* Grupo 2: Estrellas Medianas (1.5px) */
+      radial-gradient(1.5px 1.5px at 150px 150px, var(--star-color), transparent),
+      radial-gradient(1.5px 1.5px at 350px 50px, var(--star-color), transparent),
+      radial-gradient(1.5px 1.5px at 200px 300px, var(--star-color), transparent),
+      radial-gradient(1.5px 1.5px at 400px 200px, var(--star-color), transparent),
+      radial-gradient(1.5px 1.5px at 100px 450px, var(--star-color), transparent),
+      radial-gradient(1.5px 1.5px at 300px 450px, var(--star-color), transparent),
+      
+      /* Grupo 3: Estrellas Pequeñas/Lejanas (1px) - Relleno */
+      radial-gradient(1px 1px at 20px 20px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 80px 120px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 180px 80px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 250px 20px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 320px 100px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 420px 60px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 520px 150px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 60px 250px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 160px 350px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 360px 320px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 460px 420px, var(--star-color), transparent),
+      radial-gradient(1px 1px at 540px 380px, var(--star-color), transparent);
+  
+  background-repeat: repeat;
+  background-size: 550px 550px; 
+  animation: starRain 35s linear infinite;
+  
+  transition: background-image 0.5s ease; 
+}
+
+@keyframes starRain {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+/* =========================================
+   2. TARJETAS Y PANELES (UI CORE)
+   ========================================= */
+@layer components {
+  .glass-panel, .card-base, .menu-button {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    @apply backdrop-blur-xl;
+  }
+
+  .glass-panel:hover, .menu-button:hover, .card-base:hover {
+    transform: translateY(-4px) scale(1.01);
+    background: var(--bg-card-hover);
+    box-shadow: var(--card-shadow-hover);
+    border-color: var(--primary-light);
+  }
+  
+  .glass-panel:active, .menu-button:active {
+    transform: scale(0.96);
+  }
+
+  .menu-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    gap: 1rem;
+    height: 100%;
+    min-height: 160px;
+    text-align: center;
+  }
+
+  .menu-button .icon {
+    font-size: 3rem;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    transition: transform 0.3s ease;
+  }
+  
+  .menu-button:hover .icon {
+    transform: scale(1.1) rotate(5deg);
+  }
+
+  .menu-button .label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+}
+
+/* =========================================
+   3. UTILIDADES
+   ========================================= */
+@layer utilities {
+  .grid-2-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+
+  .floating-button {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+    border: none;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    transition: var(--transition-smooth);
+    animation: pulse-soft 3s infinite;
+  }
+  
+  .floating-button:active {
+    transform: scale(0.9);
+  }
+
+  h1, h2, h3 {
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+  }
+
+  .text-gradient {
+    @apply font-extrabold;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  [data-theme='dark'] .text-gradient {
+    background: linear-gradient(135deg, #fff 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @keyframes pulse-soft {
+    0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(124, 58, 237, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+  }
+
+  .stagger-item {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

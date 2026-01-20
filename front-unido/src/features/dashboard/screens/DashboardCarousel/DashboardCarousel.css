@@ -1,0 +1,74 @@
+/* Contenedor del Carrusel */
+.carousel-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory; /* Esto hace el efecto de "imán" */
+  padding: 20px 10%; /* Espacio a los lados para ver la siguiente tarjeta */
+  padding-bottom: 40px;
+  height: 65vh; /* Ocupa el 65% de la altura de la pantalla */
+  align-items: center;
+  scrollbar-width: none; /* Ocultar scrollbar en Firefox */
+}
+
+/* Ocultar scrollbar en Chrome/Safari */
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cada Item (Tarjeta) */
+.carousel-item {
+  min-width: 80%; /* Ancho de la tarjeta */
+  height: 100%;
+  scroll-snap-align: center; /* Centrar al soltar */
+  position: relative;
+  transition: transform 0.3s ease;
+  display: flex;
+}
+
+/* La tarjeta interna (Visual) */
+.carousel-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  /* El fondo glass se hereda de index.css, aquí ajustamos layout */
+}
+
+/* Icono gigante de fondo decorativo */
+.bg-icon {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  font-size: 10rem;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* Indicadores de posición (Puntitos abajo) */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -20px;
+  padding-bottom: 20px;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  background: var(--primary);
+  width: 24px;
+  border-radius: 10px;
+}
